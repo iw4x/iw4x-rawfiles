@@ -24,3 +24,8 @@ It is licensed under GPLv3 and its source code for it can be found [here](https:
 
 Used to make IW4x appear under its own name in your friends' game activity on Steam. On Linux the same is done by `linux/companion` and `linux/lib/companion`.
 It is licensed under GPLv3 and its source code can be found [here](https://github.com/iw4x/companion).
+
+## binkw32.dll and mss32.dll
+
+IW4 x86's video (Bink) and sound (Miles Sound System, with its plugins under `miles`) libraries, made by RAD Game Tools.
+Steam no longer ships them since IW4 moved to x64, but installations still on x86 need them to work properly.
