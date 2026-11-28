@@ -1682,6 +1682,15 @@ LANG_ENGLISH        "Server werden abgerufen..."
 REFERENCE           MPUI_SERVERS_REFRESHED
 LANG_ENGLISH        "Server aktualisiert"
 
+REFERENCE           MENU_SERVER_NAMES
+LANG_ENGLISH        "Servernamen:"
+
+REFERENCE           MENU_COLORED
+LANG_ENGLISH        "Farbig"
+
+REFERENCE           MENU_WHITE
+LANG_ENGLISH        "Weiß"
+
 REFERENCE           MENU_ADVANCED_VIDEO
 LANG_ENGLISH        "Erweiterte Grafik"
 

@@ -237,6 +237,39 @@ itemDef
 
 itemDef
 {
+	name															"nameColors"
+	rect															394 3 144 18 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_TOP
+	style															WINDOW_STYLE_FILLED
+	type															ITEM_TYPE_MULTI
+	foreColor														CHOICE_TEXTCOLOR
+	backColor														0.6 0.55 0.55 0.2
+	background														"menu_setting_selection_bar"
+	textFont														UI_FONT_SMALL
+	textAlignX														10
+	textAlignY														16
+	textScale														0.3
+	textStyle														3
+	text															"@MENU_SERVER_NAMES"
+	dvar															"ui_browserShowColors"
+	dvarFloatList													{ "@MENU_COLORED" 1 "@MENU_WHITE" 0 }
+	visible															when(dvarInt("ui_netSource") == 1)
+	onFocus
+	{
+		play														CHOICE_FOCUS_SOUND;
+		setItemColor												self backColor 0 0 0 1;
+	}
+	leaveFocus
+	{
+		setItemColor												self backColor 0.6 0.55 0.55 0.2;
+	}
+	action
+	{
+		play														CHOICE_CLICK_SOUND;
+	}
+}
+
+itemDef
+{
 	name															"refreshDate"
 	rect															-44 -13 100 18 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_TOP
 	foreColor														CHOICE_TEXTCOLOR

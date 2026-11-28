@@ -1682,6 +1682,15 @@ LANG_ENGLISH        "Pobieranie serwerów..."
 REFERENCE           MPUI_SERVERS_REFRESHED
 LANG_ENGLISH        "Serwery odświeżone"
 
+REFERENCE           MENU_SERVER_NAMES
+LANG_ENGLISH        "Nazwy serwerów:"
+
+REFERENCE           MENU_COLORED
+LANG_ENGLISH        "Kolorowe"
+
+REFERENCE           MENU_WHITE
+LANG_ENGLISH        "Białe"
+
 REFERENCE           MENU_HOLD_MOUSE_LOOK
 LANG_ENGLISH        "Przytrzymaj - rozglądanie myszą"
 

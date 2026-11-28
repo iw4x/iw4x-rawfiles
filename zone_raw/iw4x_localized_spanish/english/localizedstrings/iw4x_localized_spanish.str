@@ -1804,6 +1804,15 @@ LANG_ENGLISH        "Obteniendo servidores..."
 REFERENCE           MPUI_SERVERS_REFRESHED
 LANG_ENGLISH        "Servidores actualizados"
 
+REFERENCE           MENU_SERVER_NAMES
+LANG_ENGLISH        "Nombres de servidor:"
+
+REFERENCE           MENU_COLORED
+LANG_ENGLISH        "En color"
+
+REFERENCE           MENU_WHITE
+LANG_ENGLISH        "Blancos"
+
 REFERENCE           WEAPON_TYPE99
 LANG_ENGLISH        "Tipo 99"
 

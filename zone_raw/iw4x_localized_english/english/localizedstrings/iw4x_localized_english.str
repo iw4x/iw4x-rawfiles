@@ -1760,4 +1760,13 @@ LANG_ENGLISH        "Fetching servers..."
 REFERENCE           MPUI_SERVERS_REFRESHED
 LANG_ENGLISH        "Servers refreshed"
 
+REFERENCE           MENU_SERVER_NAMES
+LANG_ENGLISH        "Server Names:"
+
+REFERENCE           MENU_COLORED
+LANG_ENGLISH        "Colored"
+
+REFERENCE           MENU_WHITE
+LANG_ENGLISH        "White"
+
 ENDMARKER

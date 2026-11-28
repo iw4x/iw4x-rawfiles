@@ -1819,6 +1819,15 @@ LANG_ENGLISH        "Récupération des serveurs..."
 REFERENCE           MPUI_SERVERS_REFRESHED
 LANG_ENGLISH        "Serveurs actualisés"
 
+REFERENCE           MENU_SERVER_NAMES
+LANG_ENGLISH        "Noms des serveurs:"
+
+REFERENCE           MENU_COLORED
+LANG_ENGLISH        "En couleur"
+
+REFERENCE           MENU_WHITE
+LANG_ENGLISH        "Blancs"
+
 REFERENCE           WEAPON_TYPE99
 LANG_ENGLISH        "Type 99"
 

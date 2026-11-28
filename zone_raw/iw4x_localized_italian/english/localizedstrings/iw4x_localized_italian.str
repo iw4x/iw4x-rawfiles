@@ -1682,6 +1682,15 @@ LANG_ENGLISH        "Recupero server in corso..."
 REFERENCE           MPUI_SERVERS_REFRESHED
 LANG_ENGLISH        "Server aggiornati"
 
+REFERENCE           MENU_SERVER_NAMES
+LANG_ENGLISH        "Nomi dei server:"
+
+REFERENCE           MENU_COLORED
+LANG_ENGLISH        "Colorati"
+
+REFERENCE           MENU_WHITE
+LANG_ENGLISH        "Bianchi"
+
 REFERENCE           MENU_ADVANCED_VIDEO
 LANG_ENGLISH        "Video avanzato"
 
