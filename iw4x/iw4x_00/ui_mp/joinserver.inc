@@ -383,6 +383,7 @@ itemDef
 	type															ITEM_TYPE_LISTBOX
 	textFont														UI_FONT_NORMAL
 	textScale														0.25
+	textStyle														3
 	visible															1
 	feeder															FEEDER_SERVERS
 	elementWidth													120
@@ -392,12 +393,12 @@ itemDef
 					(MATCHTYPE_POS_X - 2)			16						10				1
 					(AIMASSIST_POS_X - 2)			16						10				1
 					(VOICECHAT_POS_X - 2)			16						10				1
-					(SERVER_POS_X + 1)				SERVER_WIDTH			38				0
-					(MAP_POS_X + 1)					MAP_WIDTH				25				0
-					(PLAYERS_POS_X + 1)				PLAYERS_WIDTH			10				0
-					(TYPE_POS_X + 1)				TYPE_WIDTH				32				0
-					(MOD_POS_X + 1)					MOD_WIDTH				20				0
-					(PING_POS_X + 1)				PING_WIDTH				20				0
+					(SERVER_POS_X + 1)				(SERVER_WIDTH - 9)		256				0
+					(MAP_POS_X + 1)					(MAP_WIDTH - 9)			256				0
+					(PLAYERS_POS_X + 1)				(PLAYERS_WIDTH - 9)		256				0
+					(TYPE_POS_X + 1)				(TYPE_WIDTH - 9)		256				0
+					(MOD_POS_X + 1)					(MOD_WIDTH - 9)			256				0
+					(PING_POS_X + 1)				PING_WIDTH				256				0
 	doubleClick
 	{
 		uiScript													"JoinServer";
