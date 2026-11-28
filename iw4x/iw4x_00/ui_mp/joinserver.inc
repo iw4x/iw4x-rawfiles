@@ -56,6 +56,7 @@ itemDef
 	textAlignX														10
 	textAlignY														16
 	textScale														0.3
+	textStyle														3
 	ownerDraw														UI_NETSOURCE
 	visible															1
 	onFocus
@@ -85,6 +86,7 @@ itemDef
 	textAlignX														10
 	textAlignY														16
 	textScale														0.3
+	textStyle														3
 	text															"@MENU_GAME_TYPE"
 	ownerDraw														UI_JOINGAMETYPE
 	visible															1
@@ -116,6 +118,7 @@ itemDef
 	textAlignX														10
 	textAlignY														16
 	textScale														0.3
+	textStyle														3
 	text															"@MENU_FILTER_SERVERS"
 	visible															1
 	onFocus
@@ -147,6 +150,7 @@ itemDef
 	textAlignX														10
 	textAlignY														16
 	textScale														0.3
+	textStyle														3
 	text															"@PLATFORM_REFRESH_LIST"
 	visible															1
 	onFocus
@@ -178,6 +182,7 @@ itemDef
 	textAlignX														10
 	textAlignY														16
 	textScale														0.3
+	textStyle														3
 	text															"@MENU_QUICK_REFRESH"
 	visible															1
 	onFocus
@@ -210,6 +215,7 @@ itemDef
 	textAlignX														10
 	textAlignY														16
 	textScale														0.3
+	textStyle														3
 	text															"@MENU_NEW_FAVORITE"
 	disabled														when(dvarInt(ui_netSource) != 2)
 	visible															when(dvarInt("ui_netSource") != 1)
