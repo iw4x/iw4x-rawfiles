@@ -15,19 +15,29 @@
 #define BUTTON_FOOTER(xPos, width, buttonName, textArg, actionArg) \
 		BUTTON_FOOTER_VIS(xPos, width, buttonName, textArg, actionArg, 1)
 
+// Scale the footer buttons down on a 4:3 screen. It is only 640 wide, which
+// cuts off the first and last buttons. We scale the text together with the
+// slots since they are sized for the longest translation.
+//
+#define BUTTON_FOOTER_STANDARD_SCALE								0.83
+
 #define BUTTON_FOOTER_VIS(xPos, width, buttonName, textArg, actionArg, visArg) \
+		BUTTON_FOOTER_SCALED(xPos, width, buttonName, textArg, actionArg, (visArg) && dvarBool("wideScreen"), 1) \
+		BUTTON_FOOTER_SCALED(xPos, width, buttonName, textArg, actionArg, (visArg) && !dvarBool("wideScreen"), BUTTON_FOOTER_STANDARD_SCALE)
+
+#define BUTTON_FOOTER_SCALED(xPos, width, buttonName, textArg, actionArg, visArg, scale) \
 		itemDef \
 		{ \
 			name													buttonName \
-			rect													xPos -10 width 20 HORIZONTAL_ALIGN_CENTER VERTICAL_ALIGN_BOTTOM \
+			rect													(xPos * scale) -10 (width * scale) 20 HORIZONTAL_ALIGN_CENTER VERTICAL_ALIGN_BOTTOM \
 			foreColor												CHOICE_TEXTCOLOR \
 			style													WINDOW_STYLE_FILLED \
 			type													ITEM_TYPE_BUTTON \
 			textAlign												ITEM_ALIGN_MIDDLE_CENTER \
-			textScale												MENU_BUTTON_TEXTSIZE \
+			textScale												(MENU_BUTTON_TEXTSIZE * scale) \
 			textFont												9 \
 			text													textArg \
-			visible													visArg \
+			visible													when(visArg) \
 			onFocus \
 			{ \
 				play												CHOICE_FOCUS_SOUND; \
