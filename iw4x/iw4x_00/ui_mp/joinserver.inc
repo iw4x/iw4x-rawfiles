@@ -283,16 +283,19 @@ itemDef
 
 #define TAB_BORDER_COLOR											0.1 0.1 0.12 0.5
 
+// Keep the table within 640, which is where a 4:3 screen ends. Otherwise the
+// ping goes off the screen first since it is the last column.
+//
 #define PASSWORD_WIDTH												30
 #define MATCHTYPE_WIDTH												20
 #define AIMASSIST_WIDTH												20
 #define VOICECHAT_WIDTH												20
-#define SERVER_WIDTH												185
-#define MAP_WIDTH													90
+#define SERVER_WIDTH												170
+#define MAP_WIDTH													80
 #define PLAYERS_WIDTH												50
-#define TYPE_WIDTH													130
-#define MOD_WIDTH													75
-#define PING_WIDTH													40
+#define TYPE_WIDTH													117
+#define MOD_WIDTH													65
+#define PING_WIDTH													30
 
 #define TAB_LABEL_OFFSET	\
 	textAlignX 2			\
@@ -322,7 +325,7 @@ itemDef
 
 #define MAPIMAGE_FRAME_SIZE											1
 
-#define MAPIMAGE_POS_X												(MOD_POS_X + 4)
+#define MAPIMAGE_POS_X												(TABLE_WIDTH - MAPIMAGE_WIDTH - MAPIMAGE_FRAME_SIZE)
 #define MAPIMAGE_POS_Y												(TABLE_POS_Y - (TAB_HEIGHT * 2))
 
 #define MAPIMAGE_RECT												MAPIMAGE_POS_X MAPIMAGE_POS_Y MAPIMAGE_WIDTH MAPIMAGE_HEIGHT HORIZONTAL_ALIGN_SUBLEFT VERTICAL_ALIGN_SUBTOP
