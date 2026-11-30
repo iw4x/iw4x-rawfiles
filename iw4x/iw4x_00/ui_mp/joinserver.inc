@@ -595,6 +595,7 @@ itemDef
 	foreColor														1 0.8 0.4 1
 	textFont														UI_FONT_NORMAL
 	textScale														0.25
+	textStyle														3
 	text															"@MENU_SERVER_NAME"
 	visible															1
 	TAB_LABEL_OFFSET
@@ -621,6 +622,7 @@ itemDef
 	foreColor														1 0.8 0.4 1
 	textFont														UI_FONT_NORMAL
 	textScale														0.25
+	textStyle														3
 	text															"@MENU_MAP_NAME"
 	visible															1
 	TAB_LABEL_OFFSET
@@ -647,6 +649,7 @@ itemDef
 	foreColor														1 0.8 0.4 1
 	textFont														UI_FONT_NORMAL
 	textScale														0.25
+	textStyle														3
 	text															"@MENU_NUMPLAYERS"
 	visible															1
 	TAB_LABEL_OFFSET
@@ -673,6 +676,7 @@ itemDef
 	foreColor														1 0.8 0.4 1
 	textFont														UI_FONT_NORMAL
 	textScale														0.25
+	textStyle														3
 	text															"@MENU_GAME_TYPE"
 	visible															1
 	TAB_LABEL_OFFSET
@@ -699,6 +703,7 @@ itemDef
 	foreColor														1 0.8 0.4 1
 	textFont														UI_FONT_NORMAL
 	textScale														0.25
+	textStyle														3
 	text															"@MPUI_MOD"
 	visible															1
 	TAB_LABEL_OFFSET
@@ -725,6 +730,7 @@ itemDef
 	foreColor														1 0.8 0.4 1
 	textFont														UI_FONT_NORMAL
 	textScale														0.25
+	textStyle														3
 	text															"@MENU_PING"
 	visible															1
 	TAB_LABEL_OFFSET
