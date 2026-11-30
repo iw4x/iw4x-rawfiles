@@ -10,6 +10,7 @@
 		fullscreen 0
 		rect 3 3 0 0 8 8
 		foreColor 1 1 1 1
+		visible 1
 		// Keep this statement within the engine's 200-entry expression limit.
 		visible when (
 			!ui_active() && !flashbanged()
@@ -30,7 +31,6 @@
 		)
 		hiddenDuringFlashbang 
 		hiddenDuringScope 
-		visible 1
 		itemDef
 		{
 			name minimap_border
