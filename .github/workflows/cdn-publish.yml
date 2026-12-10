@@ -1,0 +1,164 @@
+name: CDN publish
+
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        description: Name of the artifact with the fastfiles linked from zone_raw/.
+        required: true
+        type: string
+      build:
+        description: Name of the build on the CDN.
+        required: true
+        type: string
+      version:
+        description: Version that Xi shows for the build. Defaults to git describe.
+        required: false
+        type: string
+        default: ""
+      channel:
+        description: Channel to point at the build, if any.
+        required: false
+        type: string
+        default: ""
+    secrets:
+      CDN_SSH_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish ${{ inputs.build }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CDN_URL: https://cdn.iw4x.io/
+      CDN_HOST: ${{ vars.CDN_HOST }}
+      CDN_PORT: ${{ vars.CDN_PORT }}
+      CDN_USER: ${{ vars.CDN_USER }}
+      CDN_ROOT: ${{ vars.CDN_ROOT }}
+      BUILD: ${{ inputs.build }}
+      CHANNEL: ${{ inputs.channel }}
+    steps:
+      - name: Check out files
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download linked fastfiles
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          path: zone_out
+
+      - name: Set up SSH
+        env:
+          CDN_SSH_KEY: ${{ secrets.CDN_SSH_KEY }}
+          CDN_KNOWN_HOSTS: ${{ vars.CDN_KNOWN_HOSTS }}
+        run: |
+          for v in CDN_HOST CDN_USER CDN_ROOT CDN_SSH_KEY CDN_KNOWN_HOSTS; do
+            if [ -z "${!v}" ]; then
+              echo "::error::$v is not set"
+              exit 1
+            fi
+          done
+
+          d="$RUNNER_TEMP/ssh"
+          mkdir -m 700 "$d"
+          (umask 077 && printf '%s\n' "$CDN_SSH_KEY" | sed '/^[[:space:]]*$/d' > "$d/key")
+          printf '%s\n' "$CDN_KNOWN_HOSTS" > "$d/known_hosts"
+
+          echo "RSYNC_RSH=ssh -p ${CDN_PORT:-22} -i $d/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$d/known_hosts" >> "$GITHUB_ENV"
+
+      - name: Stage the build
+        id: stage
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$BUILD" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
+            echo "::error::Invalid build name $BUILD"
+            exit 1
+          fi
+
+          if [ -n "$CHANNEL" ] && [[ ! "$CHANNEL" =~ ^(devel|nightly|stable)$ ]]; then
+            echo "::error::Invalid channel $CHANNEL"
+            exit 1
+          fi
+
+          expected="$(find zone_raw -mindepth 1 -maxdepth 1 -type d | wc -l)"
+          linked="$(find zone_out -name '*.ff' | wc -l)"
+
+          if [ "$linked" -ne "$expected" ]; then
+            echo "::error::$linked fastfiles linked for $expected languages"
+            exit 1
+          fi
+
+          version="${VERSION:-$(git describe --tags --always)}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+          scripts/cdn.sh dist
+
+          files='[]'
+
+          while IFS= read -r -d '' f; do
+            p="dist/$f"
+
+            if [ -L "$p" ]; then
+              echo "::error::$f is a symbolic link"
+              exit 1
+            fi
+
+            sha256="$(sha256sum "$p" | cut -d ' ' -f 1)"
+            size="$(stat -c %s "$p")"
+
+            mkdir -p "objects/objects/${sha256:0:2}"
+            cp "$p" "objects/objects/${sha256:0:2}/$sha256"
+
+            files="$(jq -c --arg path "$f" --argjson size "$size" --arg sha256 "$sha256" \
+              '. + [{path: $path, size: $size, sha256: $sha256}]' <<< "$files")"
+          done < <(cd dist && find . \( -type f -o -type l \) -printf '%P\0' | LC_ALL=C sort -z)
+
+          mkdir -p manifests/components/rawfiles/builds
+          m="manifests/components/rawfiles/builds/$BUILD.json"
+
+          jq -n \
+            --arg version "$version" \
+            --arg commit "$GITHUB_SHA" \
+            --arg created "$(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)" \
+            --argjson files "$files" \
+            '{format: 1, component: "rawfiles", version: $version, commit: $commit,
+              created: $created, files: $files,
+              moves: [{from: "iw4x (x86).exe", to: "iw4x.exe"}], removes: []}' > "$m"
+
+          if [ -n "$CHANNEL" ]; then
+            cp "$m" "manifests/components/rawfiles/$CHANNEL.json"
+          fi
+
+          jq -c '{version, commit, files: (.files | length)}' "$m"
+
+      - name: Upload objects
+        run: |
+          rsync --recursive --times --omit-dir-times --chmod=D755,F644 \
+            --ignore-existing --itemize-changes \
+            objects/ "$CDN_USER@$CDN_HOST:$CDN_ROOT/"
+
+      - name: Upload manifests
+        run: |
+          rsync --recursive --times --omit-dir-times --chmod=D755,F644 \
+            --ignore-times --itemize-changes \
+            manifests/ "$CDN_USER@$CDN_HOST:$CDN_ROOT/"
+
+          echo "Published ${CDN_URL}components/rawfiles/builds/$BUILD.json${CHANNEL:+ to $CHANNEL}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Add to the channel's history
+        if: inputs.channel != ''
+        uses: ./.github/actions/cdn-history
+        with:
+          component: rawfiles
+          channel: ${{ inputs.channel }}
+          build: ${{ inputs.build }}
+          version: ${{ steps.stage.outputs.version }}
+          commit: ${{ github.sha }}
