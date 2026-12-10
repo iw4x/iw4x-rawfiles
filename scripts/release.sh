@@ -48,7 +48,7 @@ done
 
 # Add zonebuilder-wrapper
 pushd $work_dir/temp/zip-files/
-curl -L https://github.com/iw4x/zonebuilder-wrapper/releases/latest/download/zonebuilder-i686-pc-windows-msvc.zip -o zonebuilder.zip
+curl -L https://github.com/iw4x-archive/zonebuilder-wrapper/releases/latest/download/zonebuilder-i686-pc-windows-msvc.zip -o zonebuilder.zip
 unzip zonebuilder.zip
 rm zonebuilder.zip
 popd
