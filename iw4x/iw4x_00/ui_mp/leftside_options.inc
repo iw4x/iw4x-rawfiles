@@ -9,6 +9,10 @@
 #define PC_OPTIONS_HINT_RECT						10 -120 206 200
 #endif
 
+#ifndef PC_OPTIONS_HINT_ALIGN
+#define PC_OPTIONS_HINT_ALIGN						HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_BOTTOM
+#endif
+
 #define HR_ORIGIN(i)								0 (CHOICE_Y(i) - 0.5)
 #define HR_RECT(i)									HR_ORIGIN(i) 216 1 HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_TOP
 
@@ -136,7 +140,7 @@
 		itemDef
 		{
 			name									"hint_area"
-			rect									PC_OPTIONS_HINT_RECT HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_BOTTOM
+			rect									PC_OPTIONS_HINT_RECT PC_OPTIONS_HINT_ALIGN
 			foreColor								CHOICE_TEXTCOLOR
 			textScale								CHOICE_TEXTSIZE
 			decoration

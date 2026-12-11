@@ -3,20 +3,28 @@
 #include "ui_mp/pc_options.inc"
 #include "ui_mp/pc_options_gamepad.inc"
 
+#define GPAD_HINT_ROW								8
+
 #define PC_OPTIONS_ROW_MEM							ui_row_gamepad_timing
 
 #define MENU_NAME									"pc_options_gamepad_timing"
-#define MENU_TITLE									"@MENU_GPAD_ADV_TIMING"
+#define MENU_TITLE									"@MENU_GPAD_CAT_TIMING"
 
 #undef CHOICE_GROUP
 #define CHOICE_GROUP								MENU_NAME
 
 #define ON_MENU_OPEN \
 	GPAD_ADV_ON_OPEN \
-	close											"pc_options_gamepad_advanced";
+	close											"pc_options_gamepad";
 
 #define ON_MENU_CLOSE \
-	GPAD_ADV_ON_CLOSE("pc_options_gamepad_advanced")
+	setLocalVarString								ui_hint_text "@NULL_EMPTY"; \
+	setLocalVarBool									ui_hint_display 0; \
+	execnow											"profile_menuDvarsFinish; resetViewport"; \
+	if (!menuisopen("pc_options_gamepad_menu")) \
+	{ \
+		open										"pc_options_gamepad"; \
+	}
 
 #define ON_MENU_ESC \
 	GPAD_ADV_ON_ESC
@@ -57,14 +65,11 @@
 
 		PC_OPTIONS_SEPERATOR(5)
 
-		GPAD_ADV_LIST(6, "@MENU_GPAD_ADV_SCROLL_FIRST", "gpad_menu_scroll_delay_first", GPAD_ADV_STEPS_SCROLL, "@MPUI_DESC_GPAD_ADV_SCROLL_FIRST")
-		GPAD_ADV_LIST(7, "@MENU_GPAD_ADV_SCROLL_REST", "gpad_menu_scroll_delay_rest", GPAD_ADV_STEPS_SCROLL, "@MPUI_DESC_GPAD_ADV_SCROLL_REST")
-		GPAD_ADV_LIST(8, "@MENU_GPAD_ADV_SCROLL_MIN", "gpad_menu_scroll_delay_min", GPAD_ADV_STEPS_SCROLL, "@MPUI_DESC_GPAD_ADV_SCROLL_MIN")
-		GPAD_ADV_LIST(9, "@MENU_GPAD_ADV_SCROLL_ACCEL", "gpad_menu_scroll_accel_time", GPAD_ADV_STEPS_ACCEL, "@MPUI_DESC_GPAD_ADV_SCROLL_ACCEL")
+		GPAD_ADV_SUBMENU(6, "buttonMenu", "@MENU_GPAD_CAT_MENU", "pc_options_gamepad_menu", "@MPUI_DESC_GPAD_CAT_MENU")
 
-		PC_OPTIONS_SEPERATOR(9)
+		PC_OPTIONS_SEPERATOR(6)
 
-		GPAD_ADV_DEFAULTS(10, GPAD_ADV_RESTORE_TIMING)
+		GPAD_ADV_DEFAULTS(7, GPAD_ADV_RESTORE_TIMING)
 
 		PC_OPTIONS_BUTTON_BACK(ON_MENU_ESC)
 	}

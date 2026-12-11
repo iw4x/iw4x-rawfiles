@@ -3,25 +3,31 @@
 #include "ui_mp/pc_options.inc"
 #include "ui_mp/pc_options_gamepad.inc"
 
+#define GPAD_HINT_ROW								5
+
 #define PC_OPTIONS_ROW_MEM							ui_row_gamepad_triggers
 
 #define MENU_NAME									"pc_options_gamepad_triggers"
-#define MENU_TITLE									"@MENU_GPAD_ADV_TRIGGERS"
+#define MENU_TITLE									"@MENU_GPAD_CAT_TRIGGERS"
 
 #undef CHOICE_GROUP
 #define CHOICE_GROUP								MENU_NAME
 
 #define ON_MENU_OPEN \
 	GPAD_ADV_ON_OPEN \
-	close											"pc_options_gamepad_advanced";
+	close											"pc_options_gamepad";
 
 #define ON_MENU_CLOSE \
-	GPAD_ADV_ON_CLOSE("pc_options_gamepad_advanced")
+	setLocalVarString								ui_hint_text "@NULL_EMPTY"; \
+	setLocalVarBool									ui_hint_display 0; \
+	execnow											"profile_menuDvarsFinish; resetViewport"; \
+	if (!menuisopen("pc_options_gamepad_adaptive") && !menuisopen("pc_options_gamepad_zones")) \
+	{ \
+		open										"pc_options_gamepad"; \
+	}
 
 #define ON_MENU_ESC \
 	GPAD_ADV_ON_ESC
-
-#define ON_ADAPTIVE_DISABLED						when(dvarBool("gpad_adaptive_triggers") == 0)
 
 {
 	menuDef
@@ -50,22 +56,12 @@
 
 		PC_OPTIONS_SEPERATOR(1)
 
-		GPAD_ADV_YESNO(2, "@MENU_GPAD_ADV_ADAPTIVE", "gpad_adaptive_triggers", "@MPUI_DESC_GPAD_ADV_ADAPTIVE")
-		GPAD_ADV_SLIDER_DIS(3, "@MENU_GPAD_ADV_ADAPTIVE_STRENGTH", "gpad_adaptive_trigger_strength", 0, 1, 1, "@MPUI_DESC_GPAD_ADV_ADAPTIVE_STRENGTH", ON_ADAPTIVE_DISABLED)
-		GPAD_ADV_LIST_DIS(4, "@MENU_GPAD_ADV_ADAPTIVE_LIGHT", "gpad_adaptive_trigger_light", GPAD_ADV_STEPS_0_8, "@MPUI_DESC_GPAD_ADV_ADAPTIVE_LIGHT", ON_ADAPTIVE_DISABLED)
-		GPAD_ADV_LIST_DIS(5, "@MENU_GPAD_ADV_ADAPTIVE_HEAVY", "gpad_adaptive_trigger_heavy", GPAD_ADV_STEPS_0_8, "@MPUI_DESC_GPAD_ADV_ADAPTIVE_HEAVY", ON_ADAPTIVE_DISABLED)
+		GPAD_ADV_SUBMENU(2, "buttonAdaptive", "@MENU_GPAD_CAT_ADAPTIVE", "pc_options_gamepad_adaptive", "@MPUI_DESC_GPAD_CAT_ADAPTIVE")
+		GPAD_ADV_SUBMENU(3, "buttonZones", "@MENU_GPAD_CAT_ZONES", "pc_options_gamepad_zones", "@MPUI_DESC_GPAD_CAT_ZONES")
 
-		PC_OPTIONS_SEPERATOR(5)
+		PC_OPTIONS_SEPERATOR(3)
 
-		GPAD_ADV_LIST_DIS(6, "@MENU_GPAD_ADV_ADAPTIVE_LIGHT_START", "gpad_adaptive_trigger_light_start", GPAD_ADV_STEPS_0_9, "@MPUI_DESC_GPAD_ADV_ADAPTIVE_LIGHT_START", ON_ADAPTIVE_DISABLED)
-		GPAD_ADV_LIST_DIS(7, "@MENU_GPAD_ADV_ADAPTIVE_LIGHT_END", "gpad_adaptive_trigger_light_end", GPAD_ADV_STEPS_0_9, "@MPUI_DESC_GPAD_ADV_ADAPTIVE_LIGHT_END", ON_ADAPTIVE_DISABLED)
-		GPAD_ADV_LIST_DIS(8, "@MENU_GPAD_ADV_ADAPTIVE_HEAVY_START", "gpad_adaptive_trigger_heavy_start", GPAD_ADV_STEPS_0_9, "@MPUI_DESC_GPAD_ADV_ADAPTIVE_HEAVY_START", ON_ADAPTIVE_DISABLED)
-		GPAD_ADV_LIST_DIS(9, "@MENU_GPAD_ADV_ADAPTIVE_HEAVY_END", "gpad_adaptive_trigger_heavy_end", GPAD_ADV_STEPS_0_9, "@MPUI_DESC_GPAD_ADV_ADAPTIVE_HEAVY_END", ON_ADAPTIVE_DISABLED)
-		GPAD_ADV_LIST_DIS(10, "@MENU_GPAD_ADV_ADAPTIVE_ADS", "gpad_adaptive_trigger_ads", GPAD_ADV_STEPS_0_8, "@MPUI_DESC_GPAD_ADV_ADAPTIVE_ADS", ON_ADAPTIVE_DISABLED)
-
-		PC_OPTIONS_SEPERATOR(10)
-
-		GPAD_ADV_DEFAULTS(11, GPAD_ADV_RESTORE_TRIGGERS)
+		GPAD_ADV_DEFAULTS(4, GPAD_ADV_RESTORE_TRIGGERS)
 
 		PC_OPTIONS_BUTTON_BACK(ON_MENU_ESC)
 	}

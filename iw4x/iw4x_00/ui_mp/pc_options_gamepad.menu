@@ -1,8 +1,9 @@
 #include "ui/menudef.h"
 #include "ui_mp/main.inc"
 #include "ui_mp/pc_options.inc"
+#include "ui_mp/pc_options_gamepad.inc"
 
-#define PC_OPTIONS_HINT_RECT						10 -70 206 130
+#define GPAD_HINT_ROW								14
 
 #define PC_OPTIONS_ROW_MEM							ui_row_gamepad
 
@@ -11,17 +12,6 @@
 
 #undef CHOICE_GROUP
 #define CHOICE_GROUP								MENU_NAME
-
-#define SENSITIVITY_1								0.6		// (Low)
-#define SENSITIVITY_2								1		// (Medium)
-#define SENSITIVITY_3								1.4
-#define SENSITIVITY_4								1.8		// (High)
-#define SENSITIVITY_5								2.0
-#define SENSITIVITY_6								2.2
-#define SENSITIVITY_7								2.6		// (Very High)
-#define SENSITIVITY_8								3.0
-#define SENSITIVITY_9								3.5
-#define SENSITIVITY_10								4.0		// (Insane)
 
 #define CLOSE_MENUS \
 	close "controls_multi"; \
@@ -44,12 +34,22 @@
 	close "pc_options_voice";
 
 #define CLOSE_ADVANCED_MENUS \
-	close "pc_options_gamepad_advanced"; \
+	close "pc_options_gamepad_device"; \
+	close "pc_options_gamepad_layout"; \
+	close "pc_options_gamepad_look"; \
+	close "pc_options_gamepad_turnrate"; \
+	close "pc_options_gamepad_acceleration"; \
+	close "pc_options_gamepad_curve"; \
+	close "pc_options_gamepad_assist"; \
 	close "pc_options_gamepad_sticks"; \
 	close "pc_options_gamepad_triggers"; \
-	close "pc_options_gamepad_response"; \
-	close "pc_options_gamepad_feedback"; \
-	close "pc_options_gamepad_timing";
+	close "pc_options_gamepad_adaptive"; \
+	close "pc_options_gamepad_zones"; \
+	close "pc_options_gamepad_vibration"; \
+	close "pc_options_gamepad_haptics"; \
+	close "pc_options_gamepad_lightbar"; \
+	close "pc_options_gamepad_timing"; \
+	close "pc_options_gamepad_menu";
 
 #define ON_MENU_OPEN \
 	CLOSE_MENUS										\
@@ -79,21 +79,6 @@
 	execnow											"profile_menuDvarsFinish; resetViewport"; \
 	setLocalVarString								ui_hint_text "@NULL_EMPTY";
 
-#define ON_GPAD_ENABLED when(dvarBool("gpad_enabled") == 1)
-#define ON_GPAD_DISABLED when(dvarBool("gpad_enabled") == 0)
-
-#define ON_GAMEPAD_ENABLED_TOGGLE \
-	if (dvarbool("gpad_enabled") && dvarstring("gpad_sticksConfig") == "") \
-	{ \
-		setdvar										gpad_sticksConfig "thumbstick_default"; \
-		execnow										"bindgpsticksconfigs"; \
-	} \
-	if (dvarbool("gpad_enabled") && dvarstring("gpad_buttonConfig") == "") \
-	{ \
-		setdvar										gpad_buttonConfig "buttons_default"; \
-		execnow										"bindgpbuttonsconfigs"; \
-	}
-
 {
 	menuDef
 	{
@@ -116,45 +101,23 @@
 
 		PC_OPTIONS_SECTION_TITLE(MENU_TITLE)
 
-		PC_OPTIONS_DVARYESNO_RAW(0, "@MENU_GAMEPAD_ENABLED", "gpad_enabled", ON_GAMEPAD_ENABLED_TOGGLE;, "@MPUI_DESC_GAMEPAD_ENABLED", when(0), 1)
-		PC_OPTIONS_SEPERATOR_VIS(0, ON_GPAD_ENABLED)
+		GPAD_ADV_SUBMENU(0, "buttonDevice", "@MENU_GPAD_CAT_DEVICE", "pc_options_gamepad_device", "@MPUI_DESC_GPAD_CAT_DEVICE")
+		GPAD_ADV_SUBMENU(1, "buttonLayout", "@MENU_GPAD_CAT_LAYOUT", "pc_options_gamepad_layout", "@MPUI_DESC_GPAD_CAT_LAYOUT")
+		GPAD_ADV_SUBMENU(2, "buttonLook", "@MENU_GPAD_CAT_LOOK", "pc_options_gamepad_look", "@MPUI_DESC_GPAD_CAT_LOOK")
+		GPAD_ADV_SUBMENU(3, "buttonTurnRate", "@MENU_GPAD_CAT_TURNRATE", "pc_options_gamepad_turnrate", "@MPUI_DESC_GPAD_CAT_TURNRATE")
+		GPAD_ADV_SUBMENU(4, "buttonAcceleration", "@MENU_GPAD_CAT_ACCELERATION", "pc_options_gamepad_acceleration", "@MPUI_DESC_GPAD_CAT_ACCELERATION")
+		GPAD_ADV_SUBMENU(5, "buttonCurve", "@MENU_GPAD_CAT_CURVE", "pc_options_gamepad_curve", "@MPUI_DESC_GPAD_CAT_CURVE")
+		GPAD_ADV_SUBMENU(6, "buttonAssist", "@MENU_GPAD_CAT_ASSIST", "pc_options_gamepad_assist", "@MPUI_DESC_GPAD_CAT_ASSIST")
+		GPAD_ADV_SUBMENU(7, "buttonSticks", "@MENU_GPAD_CAT_STICKS", "pc_options_gamepad_sticks", "@MPUI_DESC_GPAD_CAT_STICKS")
+		GPAD_ADV_SUBMENU(8, "buttonTriggers", "@MENU_GPAD_CAT_TRIGGERS", "pc_options_gamepad_triggers", "@MPUI_DESC_GPAD_CAT_TRIGGERS")
+		GPAD_ADV_SUBMENU(9, "buttonVibration", "@MENU_GPAD_CAT_VIBRATION", "pc_options_gamepad_vibration", "@MPUI_DESC_GPAD_CAT_VIBRATION")
+		GPAD_ADV_SUBMENU(10, "buttonHaptics", "@MENU_GPAD_CAT_HAPTICS", "pc_options_gamepad_haptics", "@MPUI_DESC_GPAD_CAT_HAPTICS")
+		GPAD_ADV_SUBMENU(11, "buttonLightBar", "@MENU_GPAD_CAT_LIGHTBAR", "pc_options_gamepad_lightbar", "@MPUI_DESC_GPAD_CAT_LIGHTBAR")
+		GPAD_ADV_SUBMENU(12, "buttonTiming", "@MENU_GPAD_CAT_TIMING", "pc_options_gamepad_timing", "@MPUI_DESC_GPAD_CAT_TIMING")
 
-		PC_OPTIONS_DVARYESNO_RAW(1, "@MENU_LOOK_INVERSION", "input_invertPitch", ;, "@MPUI_DESC_LOOK_INVERSION", ON_GPAD_DISABLED, ON_GPAD_ENABLED)
-		PC_OPTIONS_STRLIST_RAW(2, "@MENU_THUMBSTICK_LAYOUT", "gpad_sticksConfig", 
-			{"@MENU_DEFAULT"; "thumbstick_default";
-			"@MENU_SOUTHPAW"; "thumbstick_southpaw";
-			"@MENU_LEGACY"; "thumbstick_legacy";
-			"@MENU_LEGACY_SOUTHPAW"; "thumbstick_legacysouthpaw"}, execNow "bindgpsticksconfigs";, "@MENU_DESC_THUMBSTICK_LAYOUT", ON_GPAD_DISABLED, ON_GPAD_ENABLED)
-		PC_OPTIONS_STRLIST_RAW(3, "@MENU_BUTTON_LAYOUT", "gpad_buttonConfig", 
-			{"@MENU_DEFAULT"; "buttons_default";
-			"@MENU_TACTICAL"; "buttons_tactical";
-			"@MENU_LEFTY"; "buttons_lefty";
-			"@MENU_NOMAD"; "buttons_nomad";
-			"@MENU_DEFAULT_ALT"; "buttons_default_alt";
-			"@MENU_TACTICAL_ALT"; "buttons_tactical_alt";
-			"@MENU_LEFTY_ALT"; "buttons_lefty_alt";
-			"@MENU_NOMAD_ALT"; "buttons_nomad_alt"}, execNow "bindgpbuttonsconfigs";, "@MENU_DESC_BUTTON_LAYOUT", ON_GPAD_DISABLED, ON_GPAD_ENABLED)
-		PC_OPTIONS_FLOATLIST_RAW(4, "@MENU_GPAD_STYLE", "gpad_style", {"@MENU_AUTO" 0 "@MENU_GPAD_PS_CAPS" 1 "@MENU_GPAD_XBOX_CAPS" 2}, ;, "@MPUI_DESC_GPAD_STYLE", ON_GPAD_DISABLED, ON_GPAD_ENABLED)
-		PC_OPTIONS_DVARYESNO_RAW(5, "@MENU_SLOWDOWN_ENABLED", "aim_slowdown_enabled", ;, "@MPUI_DESC_SLOWDOWN_ENABLED", ON_GPAD_DISABLED, ON_GPAD_ENABLED)
-		PC_OPTIONS_DVARYESNO_RAW(6, "@MENU_LOCKON_ENABLED", "aim_lockon_enabled", ;, "@MPUI_DESC_LOCKON_ENABLED", ON_GPAD_DISABLED, ON_GPAD_ENABLED)
-		PC_OPTIONS_DVARYESNO_RAW(7, "@MENU_GPAD_RUMBLE", "gpad_rumble", ;, "@MENU_GPAD_RUMBLE", ON_GPAD_DISABLED, ON_GPAD_ENABLED)
-		PC_OPTIONS_DVARYESNO_RAW(8, "@MENU_GPAD_FORCE_FEEDBACK", "gpad_haptics", ;, "@MENU_GPAD_FORCE_FEEDBACK", ON_GPAD_DISABLED, ON_GPAD_ENABLED)
-		PC_OPTIONS_SEPERATOR_VIS(9, ON_GPAD_ENABLED)
-		PC_OPTIONS_DVARSLIDER_RAW(9, "@MENU_LOOK_SENSITIVITY", "input_viewSensitivity", 0.5, 4, 1.0, ;, ;, ;, ON_GPAD_DISABLED, ON_GPAD_ENABLED, ON_GPAD_ENABLED)
-		PC_OPTIONS_FLOATLIST_RAW(10, "@MENU_LOOK_SENSITIVITY_PRESET", "input_viewSensitivity", 
-			{
-				"@MENU_SENSITIVITY_LOW_CAPS" SENSITIVITY_1
-				"@MENU_SENSITIVITY_MEDIUM_CAPS" SENSITIVITY_2 "3" SENSITIVITY_3
-				"@MENU_SENSITIVITY_HIGH_CAPS" SENSITIVITY_4 "5" SENSITIVITY_5 "6" SENSITIVITY_6
-				"@MENU_SENSITIVITY_VERY_HIGH_CAPS" SENSITIVITY_7 "8" SENSITIVITY_8 "9" SENSITIVITY_9
-				"@MENU_SENSITIVITY_INSANE_CAPS" SENSITIVITY_10
-			}, ;,
-			"@MENU_DESC_LOOK_SENSITIVITY_PRESET", ON_GPAD_DISABLED, ON_GPAD_ENABLED
-		)
-		PC_OPTIONS_DVARYESNO_RAW(11, "@MENU_AIM_ACCELERATION", "aim_accel_turnrate_enabled", ;, "@MPUI_DESC_AIM_ACCELERATION", ON_GPAD_DISABLED, ON_GPAD_ENABLED)
+		PC_OPTIONS_SEPERATOR(12)
 
-		PC_OPTIONS_SEPERATOR_VIS(11, ON_GPAD_ENABLED)
-		PC_OPTIONS_BUTTON_RIGHT_RAW(12, "buttonGamepadAdvanced", "@MENU_GPAD_ADVANCED", open "pc_options_gamepad_advanced"; close self;, "@MPUI_DESC_GPAD_ADVANCED", ON_GPAD_DISABLED, ON_GPAD_ENABLED)
+		PC_OPTIONS_BUTTON_RIGHT_RAW(13, "restoreDefaultsAll", "@MENU_GPAD_DEFAULTS_ALL", GPAD_RESTORE_ALL, "@MPUI_DESC_GPAD_DEFAULTS_ALL", when(0), 1)
 
 		PC_OPTIONS_BUTTON_BACK(ON_MENU_ESC)
 	}

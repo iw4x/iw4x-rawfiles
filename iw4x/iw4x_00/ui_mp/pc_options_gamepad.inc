@@ -19,12 +19,26 @@
 	close "pc_options_video"; \
 	close "pc_options_voice";
 
-#define GPAD_ADV_PAGE_OPEN \
-	(menuisopen("pc_options_gamepad_sticks") || \
-	 menuisopen("pc_options_gamepad_triggers") || \
-	 menuisopen("pc_options_gamepad_response") || \
-	 menuisopen("pc_options_gamepad_feedback") || \
-	 menuisopen("pc_options_gamepad_timing"))
+#define GPAD_ON_ENABLED_TOGGLE \
+	if (dvarbool("gpad_enabled") && dvarstring("gpad_sticksConfig") == "") \
+	{ \
+		setdvar										gpad_sticksConfig "thumbstick_default"; \
+		execnow										"bindgpsticksconfigs"; \
+	} \
+	if (dvarbool("gpad_enabled") && dvarstring("gpad_buttonConfig") == "") \
+	{ \
+		setdvar										gpad_buttonConfig "buttons_default"; \
+		execnow										"bindgpbuttonsconfigs"; \
+	}
+
+#define GPAD_SENSITIVITY_PRESETS \
+	{ \
+		"@MENU_SENSITIVITY_LOW_CAPS" 0.6 \
+		"@MENU_SENSITIVITY_MEDIUM_CAPS" 1 "3" 1.4 \
+		"@MENU_SENSITIVITY_HIGH_CAPS" 1.8 "5" 2.0 "6" 2.2 \
+		"@MENU_SENSITIVITY_VERY_HIGH_CAPS" 2.6 "8" 3.0 "9" 3.5 \
+		"@MENU_SENSITIVITY_INSANE_CAPS" 4.0 \
+	}
 
 #define GPAD_ADV_ON_OPEN \
 	GPAD_ADV_CLOSE_MENUS \
@@ -73,22 +87,111 @@
 #define GPAD_ADV_LIST_DIS(itemIndex, textArg, dvarArg, listArg, descArg, disArg) \
 		PC_OPTIONS_FLOATLIST_RAW(itemIndex, textArg, dvarArg, listArg, ;, descArg, disArg, 1)
 
+#define GPAD_ADV_STRLIST_ITEM(itemIndex, dvarArg, listArg, descArg, disArg, visArg) \
+	itemDef \
+	{ \
+		rect										CHOICE_CONTROL_RECT(itemIndex) \
+		foreColor									CHOICE_TEXTCOLOR \
+		disableColor								0.6 0.55 0.55 1 \
+		type										ITEM_TYPE_MULTI \
+		dvar										dvarArg \
+		dvarStrList									listArg \
+		textFont									UI_FONT_SMALL \
+		textAlign									ITEM_ALIGN_TOP_LEFT \
+		textAlignX									CHOICE_CONTROL_ALIGNX \
+		textScale									CHOICE_TEXTSIZE \
+		disabled									disArg \
+		visible										visArg \
+		mouseEnter \
+		{ \
+			play									CHOICE_FOCUS_SOUND; \
+		} \
+		onFocus \
+		{ \
+			PC_OPTIONS_ROW_FOCUS(itemIndex) \
+			setLocalVarBool							ui_hint_display 1; \
+			setLocalVarString						ui_hint_text descArg; \
+		} \
+		leaveFocus \
+		{ \
+			PC_OPTIONS_ROW_LEAVE \
+			setLocalVarBool							ui_hint_display 0; \
+			setLocalVarString						ui_hint_text "@NULL_EMPTY"; \
+		} \
+		action \
+		{ \
+			play									CHOICE_CLICK_SOUND; \
+		} \
+	}
+
+#define GPAD_CURVE_IS(iw4xArg, ds4Arg) \
+	(dvarString("aim_curve") == iw4xArg || dvarString("aim_curve") == ds4Arg)
+
+#define GPAD_ADV_RESTORE_DEVICE \
+	"set gpad_style 0; set gpad_output_interval 4"
+
+#define GPAD_ADV_RESTORE_LAYOUT \
+	"set gpad_buttonConfig buttons_default; bindgpbuttonsconfigs; set gpad_sticksConfig thumbstick_default; bindgpsticksconfigs"
+
+#define GPAD_ADV_RESTORE_LOOK \
+	"set input_viewSensitivity 1; set input_invertPitch 0"
+
+#define GPAD_ADV_RESTORE_TURNRATE \
+	"set aim_turnrate_yaw 260; set aim_turnrate_pitch 90; set aim_turnrate_yaw_ads 90; set aim_turnrate_pitch_ads 55"
+
+#define GPAD_ADV_RESTORE_ACCELERATION \
+	"set aim_accel_turnrate_enabled 1; set aim_accel_turnrate_lerp 1200"
+
+#define GPAD_ADV_RESTORE_CURVE \
+	"reset aim_curve; set aim_input_graph_enabled 1; set aim_input_graph_index 3; set aim_scale_view_axis 1"
+
+#define GPAD_ADV_RESTORE_ASSIST \
+	"set aim_slowdown_enabled 1; set aim_lockon_enabled 1"
+
 #define GPAD_ADV_RESTORE_STICKS \
-	"set gpad_stick_deadzone_min 0.2; set gpad_stick_deadzone_max 0.01; set gpad_stick_anti_deadzone 0; set gpad_stick_pressed 0.4; set gpad_stick_pressed_hysteresis 0.1; set input_invertPitch 0; set gpad_sticksConfig thumbstick_default; bindgpsticksconfigs"
+	"reset gpad_stick_deadzone_mode; set gpad_stick_deadzone_min 0.2; set gpad_stick_deadzone_max 0.01; set gpad_stick_anti_deadzone 0; set gpad_stick_pressed 0.4; set gpad_stick_pressed_hysteresis 0.1"
 
 #define GPAD_ADV_RESTORE_TRIGGERS \
-	"set gpad_button_deadzone 0.13; set gpad_button_deadzone_hysteresis 0.05; set gpad_adaptive_triggers 0; set gpad_adaptive_trigger_strength 1; set gpad_adaptive_trigger_light 7; set gpad_adaptive_trigger_heavy 8; set gpad_adaptive_trigger_light_start 2; set gpad_adaptive_trigger_light_end 5; set gpad_adaptive_trigger_heavy_start 3; set gpad_adaptive_trigger_heavy_end 7; set gpad_adaptive_trigger_ads 0"
+	"set gpad_button_deadzone 0.13; set gpad_button_deadzone_hysteresis 0.05; set gpad_adaptive_triggers 0; set gpad_adaptive_trigger_strength 1; set gpad_adaptive_trigger_light 7; set gpad_adaptive_trigger_heavy 8; set gpad_adaptive_trigger_ads 0; set gpad_adaptive_trigger_light_start 2; set gpad_adaptive_trigger_light_end 5; set gpad_adaptive_trigger_heavy_start 3; set gpad_adaptive_trigger_heavy_end 7"
 
-#define GPAD_ADV_RESTORE_RESPONSE \
-	"set input_viewSensitivity 1; set aim_turnrate_yaw 260; set aim_turnrate_yaw_ads 90; set aim_turnrate_pitch 90; set aim_turnrate_pitch_ads 55; set aim_accel_turnrate_enabled 1; set aim_accel_turnrate_lerp 1200; set aim_input_graph_enabled 1; set aim_input_graph_index 3; set aim_scale_view_axis 1"
+#define GPAD_ADV_RESTORE_ADAPTIVE \
+	"set gpad_adaptive_triggers 0; set gpad_adaptive_trigger_strength 1; set gpad_adaptive_trigger_light 7; set gpad_adaptive_trigger_heavy 8; set gpad_adaptive_trigger_ads 0"
 
-#define GPAD_ADV_RESTORE_FEEDBACK \
-	"set gpad_rumble 1; set gpad_rumble_scale_low 1; set gpad_rumble_scale_high 1; set gpad_haptics 1; set gpad_haptic_intensity 1; set gpad_output_interval 4; set gpad_light_bar 1; set gpad_light_bar_brightness 1; set gpad_light_bar_r 196; set gpad_light_bar_g 151; set gpad_light_bar_b 54"
+#define GPAD_ADV_RESTORE_ZONES \
+	"set gpad_adaptive_trigger_light_start 2; set gpad_adaptive_trigger_light_end 5; set gpad_adaptive_trigger_heavy_start 3; set gpad_adaptive_trigger_heavy_end 7"
+
+#define GPAD_ADV_RESTORE_VIBRATION \
+	"set gpad_rumble 1; set gpad_rumble_scale_low 1; set gpad_rumble_scale_high 1"
+
+#define GPAD_ADV_RESTORE_HAPTICS \
+	"set gpad_haptics 1; set gpad_haptic_intensity 1"
+
+#define GPAD_ADV_RESTORE_LIGHTBAR \
+	"set gpad_light_bar 1; set gpad_light_bar_brightness 1; set gpad_light_bar_r 196; set gpad_light_bar_g 151; set gpad_light_bar_b 54"
 
 #define GPAD_ADV_RESTORE_TIMING \
 	"set gpad_use_hold_time 250; set gpad_button_release_delay_enabled 1; set gpad_button_release_delay 50; set gpad_button_release_delay_scale 3.5; set gpad_button_release_delay_sprint_only 1; set gpad_button_release_grace 75; set gpad_menu_scroll_delay_first 420; set gpad_menu_scroll_delay_rest 210; set gpad_menu_scroll_delay_min 50; set gpad_menu_scroll_accel_time 1500"
 
-#define PC_OPTIONS_HINT_RECT						10 -70 206 130
+#define GPAD_ADV_RESTORE_MENU \
+	"set gpad_menu_scroll_delay_first 420; set gpad_menu_scroll_delay_rest 210; set gpad_menu_scroll_delay_min 50; set gpad_menu_scroll_accel_time 1500"
+
+#define GPAD_RESTORE_ALL \
+	exec											GPAD_ADV_RESTORE_DEVICE; \
+	exec											GPAD_ADV_RESTORE_LAYOUT; \
+	exec											GPAD_ADV_RESTORE_LOOK; \
+	exec											GPAD_ADV_RESTORE_TURNRATE; \
+	exec											GPAD_ADV_RESTORE_ACCELERATION; \
+	exec											GPAD_ADV_RESTORE_CURVE; \
+	exec											GPAD_ADV_RESTORE_ASSIST; \
+	exec											GPAD_ADV_RESTORE_STICKS; \
+	exec											GPAD_ADV_RESTORE_TRIGGERS; \
+	exec											GPAD_ADV_RESTORE_VIBRATION; \
+	exec											GPAD_ADV_RESTORE_HAPTICS; \
+	exec											GPAD_ADV_RESTORE_LIGHTBAR; \
+	exec											GPAD_ADV_RESTORE_TIMING;
+
+#define PC_OPTIONS_HINT_RECT						10 (CHOICE_Y(GPAD_HINT_ROW) + 30) 206 130
+#define PC_OPTIONS_HINT_ALIGN						HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_TOP
 
 #define GPAD_ADV_STEPS_0_8 \
 	{"0" 0 "1" 1 "2" 2 "3" 3 "4" 4 "5" 5 "6" 6 "7" 7 "8" 8}
