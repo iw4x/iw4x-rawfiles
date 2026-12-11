@@ -1,0 +1,67 @@
+#include "ui/menudef.h"
+#include "ui_mp/main.inc"
+#include "ui_mp/pc_options.inc"
+#include "ui_mp/pc_options_gamepad.inc"
+
+#define GPAD_HINT_ROW								7
+
+#define PC_OPTIONS_ROW_MEM							ui_row_gamepad_pick_curve
+
+#define MENU_NAME									"pc_options_gamepad_pick_curve"
+#define MENU_TITLE									"@MENU_GPAD_ADV_CURVE"
+
+#undef CHOICE_GROUP
+#define CHOICE_GROUP								MENU_NAME
+
+#define ON_MENU_OPEN \
+	GPAD_ADV_ON_OPEN \
+	close											"pc_options_gamepad_curve";
+
+#define ON_MENU_CLOSE \
+	GPAD_ADV_ON_CLOSE("pc_options_gamepad_curve")
+
+#define ON_MENU_ESC \
+	GPAD_ADV_ON_ESC
+
+#define CURVE_IS_DS4								(dvarString("aim_curve") == "graph (ds4)" || dvarString("aim_curve") == "linear (ds4)" || dvarString("aim_curve") == "enhanced precision (ds4)" || dvarString("aim_curve") == "quadratic (ds4)" || dvarString("aim_curve") == "cubic (ds4)" || dvarString("aim_curve") == "ease-out quadratic (ds4)" || dvarString("aim_curve") == "ease-out cubic (ds4)")
+
+{
+	menuDef
+	{
+		name										MENU_NAME
+		rect										0 0 640 480
+		foreColor									CHOICE_TEXTCOLOR
+		focusColor									CHOICE_TEXTCOLOR
+		blurWorld									7
+
+		MENU_ON_OPEN(ON_MENU_OPEN)
+		MENU_ON_CLOSE(ON_MENU_CLOSE)
+		MENU_ON_ESC(ON_MENU_ESC)
+
+		#define BACKGROUND_PC_OPTIONS
+		#define BACKGROUND_IW4
+		#define SIDEBAR_RIGHT
+		#include "ui_mp/bg.inc"
+
+		#include "ui_mp/leftside_options.inc"
+
+		PC_OPTIONS_SECTION_TITLE(MENU_TITLE)
+
+		GPAD_PICK_OPTION(0, "option0", "@MENU_GPAD_CURVE_GRAPH", setdvar aim_curve "graph (iw4x)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "graph (iw4x)"), when(!CURVE_IS_DS4))
+		GPAD_PICK_OPTION(0, "option0ds4", "@MENU_GPAD_CURVE_GRAPH", setdvar aim_curve "graph (ds4)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "graph (ds4)"), when(CURVE_IS_DS4))
+		GPAD_PICK_OPTION(1, "option1", "@MENU_GPAD_CURVE_LINEAR", setdvar aim_curve "linear (iw4x)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "linear (iw4x)"), when(!CURVE_IS_DS4))
+		GPAD_PICK_OPTION(1, "option1ds4", "@MENU_GPAD_CURVE_LINEAR", setdvar aim_curve "linear (ds4)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "linear (ds4)"), when(CURVE_IS_DS4))
+		GPAD_PICK_OPTION(2, "option2", "@MENU_GPAD_CURVE_ENHANCED_PRECISION", setdvar aim_curve "enhanced precision (iw4x)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "enhanced precision (iw4x)"), when(!CURVE_IS_DS4))
+		GPAD_PICK_OPTION(2, "option2ds4", "@MENU_GPAD_CURVE_ENHANCED_PRECISION", setdvar aim_curve "enhanced precision (ds4)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "enhanced precision (ds4)"), when(CURVE_IS_DS4))
+		GPAD_PICK_OPTION(3, "option3", "@MENU_GPAD_CURVE_QUADRATIC", setdvar aim_curve "quadratic (iw4x)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "quadratic (iw4x)"), when(!CURVE_IS_DS4))
+		GPAD_PICK_OPTION(3, "option3ds4", "@MENU_GPAD_CURVE_QUADRATIC", setdvar aim_curve "quadratic (ds4)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "quadratic (ds4)"), when(CURVE_IS_DS4))
+		GPAD_PICK_OPTION(4, "option4", "@MENU_GPAD_CURVE_CUBIC", setdvar aim_curve "cubic (iw4x)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "cubic (iw4x)"), when(!CURVE_IS_DS4))
+		GPAD_PICK_OPTION(4, "option4ds4", "@MENU_GPAD_CURVE_CUBIC", setdvar aim_curve "cubic (ds4)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "cubic (ds4)"), when(CURVE_IS_DS4))
+		GPAD_PICK_OPTION(5, "option5", "@MENU_GPAD_CURVE_EASE_OUT_QUADRATIC", setdvar aim_curve "ease-out quadratic (iw4x)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "ease-out quadratic (iw4x)"), when(!CURVE_IS_DS4))
+		GPAD_PICK_OPTION(5, "option5ds4", "@MENU_GPAD_CURVE_EASE_OUT_QUADRATIC", setdvar aim_curve "ease-out quadratic (ds4)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "ease-out quadratic (ds4)"), when(CURVE_IS_DS4))
+		GPAD_PICK_OPTION(6, "option6", "@MENU_GPAD_CURVE_EASE_OUT_CUBIC", setdvar aim_curve "ease-out cubic (iw4x)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "ease-out cubic (iw4x)"), when(!CURVE_IS_DS4))
+		GPAD_PICK_OPTION(6, "option6ds4", "@MENU_GPAD_CURVE_EASE_OUT_CUBIC", setdvar aim_curve "ease-out cubic (ds4)";, "@MPUI_DESC_GPAD_ADV_CURVE", when(dvarString("aim_curve") == "ease-out cubic (ds4)"), when(CURVE_IS_DS4))
+
+		PC_OPTIONS_BUTTON_BACK(ON_MENU_ESC)
+	}
+}

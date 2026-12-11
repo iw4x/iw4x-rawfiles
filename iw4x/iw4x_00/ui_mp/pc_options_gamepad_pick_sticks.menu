@@ -1,0 +1,55 @@
+#include "ui/menudef.h"
+#include "ui_mp/main.inc"
+#include "ui_mp/pc_options.inc"
+#include "ui_mp/pc_options_gamepad.inc"
+
+#define GPAD_HINT_ROW								4
+
+#define PC_OPTIONS_ROW_MEM							ui_row_gamepad_pick_sticks
+
+#define MENU_NAME									"pc_options_gamepad_pick_sticks"
+#define MENU_TITLE									"@MENU_GPAD_STICK_LAYOUT"
+
+#undef CHOICE_GROUP
+#define CHOICE_GROUP								MENU_NAME
+
+#define ON_MENU_OPEN \
+	GPAD_ADV_ON_OPEN \
+	close											"pc_options_gamepad_layout";
+
+#define ON_MENU_CLOSE \
+	GPAD_ADV_ON_CLOSE("pc_options_gamepad_layout")
+
+#define ON_MENU_ESC \
+	GPAD_ADV_ON_ESC
+
+{
+	menuDef
+	{
+		name										MENU_NAME
+		rect										0 0 640 480
+		foreColor									CHOICE_TEXTCOLOR
+		focusColor									CHOICE_TEXTCOLOR
+		blurWorld									7
+
+		MENU_ON_OPEN(ON_MENU_OPEN)
+		MENU_ON_CLOSE(ON_MENU_CLOSE)
+		MENU_ON_ESC(ON_MENU_ESC)
+
+		#define BACKGROUND_PC_OPTIONS
+		#define BACKGROUND_IW4
+		#define SIDEBAR_RIGHT
+		#include "ui_mp/bg.inc"
+
+		#include "ui_mp/leftside_options.inc"
+
+		PC_OPTIONS_SECTION_TITLE(MENU_TITLE)
+
+		GPAD_PICK_OPTION(0, "option0", "@MENU_DEFAULT", setdvar gpad_sticksConfig "thumbstick_default"; execNow "bindgpsticksconfigs";, "@MENU_DESC_THUMBSTICK_LAYOUT", when(dvarString("gpad_sticksConfig") == "thumbstick_default"), 1)
+		GPAD_PICK_OPTION(1, "option1", "@MENU_SOUTHPAW", setdvar gpad_sticksConfig "thumbstick_southpaw"; execNow "bindgpsticksconfigs";, "@MENU_DESC_THUMBSTICK_LAYOUT", when(dvarString("gpad_sticksConfig") == "thumbstick_southpaw"), 1)
+		GPAD_PICK_OPTION(2, "option2", "@MENU_LEGACY", setdvar gpad_sticksConfig "thumbstick_legacy"; execNow "bindgpsticksconfigs";, "@MENU_DESC_THUMBSTICK_LAYOUT", when(dvarString("gpad_sticksConfig") == "thumbstick_legacy"), 1)
+		GPAD_PICK_OPTION(3, "option3", "@MENU_LEGACY_SOUTHPAW", setdvar gpad_sticksConfig "thumbstick_legacysouthpaw"; execNow "bindgpsticksconfigs";, "@MENU_DESC_THUMBSTICK_LAYOUT", when(dvarString("gpad_sticksConfig") == "thumbstick_legacysouthpaw"), 1)
+
+		PC_OPTIONS_BUTTON_BACK(ON_MENU_ESC)
+	}
+}

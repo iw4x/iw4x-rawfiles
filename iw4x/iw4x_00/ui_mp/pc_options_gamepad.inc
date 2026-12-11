@@ -124,6 +124,59 @@
 		} \
 	}
 
+#define GPAD_PICK(itemIndex, buttonName, textArg, menuArg, descArg) \
+	itemDef \
+	{ \
+		name										buttonName \
+		rect										CHOICE_CONTROL_RECT(itemIndex) \
+		type										ITEM_TYPE_BUTTON \
+		foreColor									CHOICE_TEXTCOLOR \
+		textFont									UI_FONT_SMALL \
+		textScale									CHOICE_TEXTSIZE \
+		visible										1 \
+		mouseEnter \
+		{ \
+			play									CHOICE_FOCUS_SOUND; \
+		} \
+		onFocus \
+		{ \
+			PC_OPTIONS_ROW_FOCUS(itemIndex) \
+			setLocalVarBool							ui_hint_display 1; \
+			setLocalVarString						ui_hint_text descArg; \
+		} \
+		leaveFocus \
+		{ \
+			PC_OPTIONS_ROW_LEAVE \
+			setLocalVarBool							ui_hint_display 0; \
+			setLocalVarString						ui_hint_text "@NULL_EMPTY"; \
+		} \
+		action \
+		{ \
+			play									CHOICE_CLICK_SOUND; \
+			open									menuArg; \
+			close									self; \
+		} \
+	} \
+	PC_OPTIONS_OPTION_LABEL_RAW(itemIndex, textArg, when(0), 1)
+
+#define GPAD_PICK_VALUE(itemIndex, textArg, visArg) \
+	itemDef \
+	{ \
+		rect										CHOICE_CONTROL_RECT(itemIndex) \
+		foreColor									CHOICE_TEXTCOLOR \
+		textFont									UI_FONT_SMALL \
+		textAlign									ITEM_ALIGN_TOP_LEFT \
+		textAlignX									CHOICE_CONTROL_ALIGNX \
+		textScale									CHOICE_TEXTSIZE \
+		decoration \
+		text										textArg \
+		visible										visArg \
+	}
+
+#define GPAD_PICK_OPTION(itemIndex, buttonName, textArg, actionArg, descArg, selectedArg, visArg) \
+	PC_OPTIONS_BUTTON_RIGHT_RAW(itemIndex, buttonName, textArg, actionArg close self;, descArg, when(0), visArg) \
+	GPAD_PICK_VALUE(itemIndex, "@MENU_GPAD_SELECTED", selectedArg)
+
 #define GPAD_CURVE_IS(iw4xArg, ds4Arg) \
 	(dvarString("aim_curve") == iw4xArg || dvarString("aim_curve") == ds4Arg)
 

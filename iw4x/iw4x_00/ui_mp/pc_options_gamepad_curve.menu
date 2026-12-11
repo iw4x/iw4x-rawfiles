@@ -18,12 +18,17 @@
 	close											"pc_options_gamepad";
 
 #define ON_MENU_CLOSE \
-	GPAD_ADV_ON_CLOSE("pc_options_gamepad")
+	setLocalVarString								ui_hint_text "@NULL_EMPTY"; \
+	setLocalVarBool									ui_hint_display 0; \
+	execnow											"profile_menuDvarsFinish; resetViewport"; \
+	if (!menuisopen("pc_options_gamepad_pick_curve")) \
+	{ \
+		open										"pc_options_gamepad"; \
+	}
 
 #define ON_MENU_ESC \
 	GPAD_ADV_ON_ESC
 
-#define CURVE_IS_DS4								(dvarString("aim_curve") == "graph (ds4)" || dvarString("aim_curve") == "linear (ds4)" || dvarString("aim_curve") == "enhanced precision (ds4)" || dvarString("aim_curve") == "quadratic (ds4)" || dvarString("aim_curve") == "cubic (ds4)" || dvarString("aim_curve") == "ease-out quadratic (ds4)" || dvarString("aim_curve") == "ease-out cubic (ds4)")
 #define CURVE_IS_GRAPH								GPAD_CURVE_IS("graph (iw4x)", "graph (ds4)")
 #define ON_CURVE_NOT_GRAPH							when(!CURVE_IS_GRAPH)
 #define ON_GRAPH_DISABLED							when(!CURVE_IS_GRAPH || dvarBool("aim_input_graph_enabled") == 0)
@@ -50,9 +55,14 @@
 
 		PC_OPTIONS_SECTION_TITLE(MENU_TITLE)
 
-		PC_OPTIONS_OPTION_LABEL_RAW(0, "@MENU_GPAD_ADV_CURVE", when(0), 1)
-		GPAD_ADV_STRLIST_ITEM(0, "aim_curve", {"@MENU_GPAD_CURVE_GRAPH"; "graph (iw4x)"; "@MENU_GPAD_CURVE_LINEAR"; "linear (iw4x)"; "@MENU_GPAD_CURVE_ENHANCED_PRECISION"; "enhanced precision (iw4x)"; "@MENU_GPAD_CURVE_QUADRATIC"; "quadratic (iw4x)"; "@MENU_GPAD_CURVE_CUBIC"; "cubic (iw4x)"; "@MENU_GPAD_CURVE_EASE_OUT_QUADRATIC"; "ease-out quadratic (iw4x)"; "@MENU_GPAD_CURVE_EASE_OUT_CUBIC"; "ease-out cubic (iw4x)"}, "@MPUI_DESC_GPAD_ADV_CURVE", when(0), when(!CURVE_IS_DS4))
-		GPAD_ADV_STRLIST_ITEM(0, "aim_curve", {"@MENU_GPAD_CURVE_GRAPH"; "graph (ds4)"; "@MENU_GPAD_CURVE_LINEAR"; "linear (ds4)"; "@MENU_GPAD_CURVE_ENHANCED_PRECISION"; "enhanced precision (ds4)"; "@MENU_GPAD_CURVE_QUADRATIC"; "quadratic (ds4)"; "@MENU_GPAD_CURVE_CUBIC"; "cubic (ds4)"; "@MENU_GPAD_CURVE_EASE_OUT_QUADRATIC"; "ease-out quadratic (ds4)"; "@MENU_GPAD_CURVE_EASE_OUT_CUBIC"; "ease-out cubic (ds4)"}, "@MPUI_DESC_GPAD_ADV_CURVE", when(0), when(CURVE_IS_DS4))
+		GPAD_PICK(0, "buttonCurve", "@MENU_GPAD_ADV_CURVE", "pc_options_gamepad_pick_curve", "@MPUI_DESC_GPAD_ADV_CURVE")
+		GPAD_PICK_VALUE(0, "@MENU_GPAD_CURVE_GRAPH", when(GPAD_CURVE_IS("graph (iw4x)", "graph (ds4)")))
+		GPAD_PICK_VALUE(0, "@MENU_GPAD_CURVE_LINEAR", when(GPAD_CURVE_IS("linear (iw4x)", "linear (ds4)")))
+		GPAD_PICK_VALUE(0, "@MENU_GPAD_CURVE_ENHANCED_PRECISION", when(GPAD_CURVE_IS("enhanced precision (iw4x)", "enhanced precision (ds4)")))
+		GPAD_PICK_VALUE(0, "@MENU_GPAD_CURVE_QUADRATIC", when(GPAD_CURVE_IS("quadratic (iw4x)", "quadratic (ds4)")))
+		GPAD_PICK_VALUE(0, "@MENU_GPAD_CURVE_CUBIC", when(GPAD_CURVE_IS("cubic (iw4x)", "cubic (ds4)")))
+		GPAD_PICK_VALUE(0, "@MENU_GPAD_CURVE_EASE_OUT_QUADRATIC", when(GPAD_CURVE_IS("ease-out quadratic (iw4x)", "ease-out quadratic (ds4)")))
+		GPAD_PICK_VALUE(0, "@MENU_GPAD_CURVE_EASE_OUT_CUBIC", when(GPAD_CURVE_IS("ease-out cubic (iw4x)", "ease-out cubic (ds4)")))
 
 		PC_OPTIONS_OPTION_LABEL_RAW(1, "@MENU_GPAD_ADV_CURVE_MODE", when(0), 1)
 		GPAD_ADV_STRLIST_ITEM(1, "aim_curve", {"IW4x"; "graph (iw4x)"; "DS4"; "graph (ds4)"}, "@MPUI_DESC_GPAD_ADV_CURVE_MODE", when(0), when(GPAD_CURVE_IS("graph (iw4x)", "graph (ds4)")))

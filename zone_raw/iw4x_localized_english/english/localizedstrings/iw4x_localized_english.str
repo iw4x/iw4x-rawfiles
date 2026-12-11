@@ -344,6 +344,9 @@ LANG_ENGLISH        "PlayStation"
 REFERENCE           MENU_GPAD_RUMBLE
 LANG_ENGLISH        "Vibration"
 
+REFERENCE           MENU_GPAD_SELECTED
+LANG_ENGLISH        "Selected"
+
 REFERENCE           MENU_GPAD_SENSITIVITY
 LANG_ENGLISH        "Sensitivity"
 

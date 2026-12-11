@@ -49,7 +49,11 @@
 	close "pc_options_gamepad_haptics"; \
 	close "pc_options_gamepad_lightbar"; \
 	close "pc_options_gamepad_timing"; \
-	close "pc_options_gamepad_menu";
+	close "pc_options_gamepad_menu"; \
+	close "pc_options_gamepad_pick_buttons"; \
+	close "pc_options_gamepad_pick_sticks"; \
+	close "pc_options_gamepad_pick_prompts"; \
+	close "pc_options_gamepad_pick_curve";
 
 #define ON_MENU_OPEN \
 	CLOSE_MENUS										\

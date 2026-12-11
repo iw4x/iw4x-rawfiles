@@ -18,7 +18,13 @@
 	close											"pc_options_gamepad";
 
 #define ON_MENU_CLOSE \
-	GPAD_ADV_ON_CLOSE("pc_options_gamepad")
+	setLocalVarString								ui_hint_text "@NULL_EMPTY"; \
+	setLocalVarBool									ui_hint_display 0; \
+	execnow											"profile_menuDvarsFinish; resetViewport"; \
+	if (!menuisopen("pc_options_gamepad_pick_prompts")) \
+	{ \
+		open										"pc_options_gamepad"; \
+	}
 
 #define ON_MENU_ESC \
 	GPAD_ADV_ON_ESC
@@ -48,7 +54,12 @@
 		PC_OPTIONS_SECTION_TITLE(MENU_TITLE)
 
 		PC_OPTIONS_DVARYESNO_RAW(0, "@MENU_GAMEPAD_ENABLED", "gpad_enabled", GPAD_ON_ENABLED_TOGGLE;, "@MPUI_DESC_GAMEPAD_ENABLED", when(0), 1)
-		PC_OPTIONS_FLOATLIST_RAW(1, "@MENU_GPAD_STYLE", "gpad_style", {"@MENU_AUTO" 0 "@MENU_GPAD_PS_CAPS" 1 "@MENU_GPAD_XBOX_CAPS" 2}, ;, "@MPUI_DESC_GPAD_STYLE", when(0), 1)
+
+		GPAD_PICK(1, "buttonPrompts", "@MENU_GPAD_STYLE", "pc_options_gamepad_pick_prompts", "@MPUI_DESC_GPAD_STYLE")
+		GPAD_PICK_VALUE(1, "@MENU_AUTO", when(dvarInt("gpad_style") == 0))
+		GPAD_PICK_VALUE(1, "@MENU_GPAD_PS_CAPS", when(dvarInt("gpad_style") == 1))
+		GPAD_PICK_VALUE(1, "@MENU_GPAD_XBOX_CAPS", when(dvarInt("gpad_style") == 2))
+
 		GPAD_ADV_LIST_DIS(2, "@MENU_GPAD_ADV_OUTPUT_INTERVAL", "gpad_output_interval", GPAD_ADV_STEPS_INTERVAL, "@MPUI_DESC_GPAD_ADV_OUTPUT_INTERVAL", ON_RUMBLE_DISABLED)
 
 		PC_OPTIONS_SEPERATOR(2)
