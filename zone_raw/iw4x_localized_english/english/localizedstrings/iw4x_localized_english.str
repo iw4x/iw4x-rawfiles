@@ -974,6 +974,9 @@ LANG_ENGLISH        "Where each trigger effect starts and ends."
 REFERENCE           MPUI_DESC_GPAD_DEFAULTS_ALL
 LANG_ENGLISH        "Put every controller setting back to its default."
 
+REFERENCE           MPUI_DESC_GPAD_DEFAULTS_ALL_CONFIRM
+LANG_ENGLISH        "Every controller setting goes back to its default. This can't be undone."
+
 REFERENCE           MPUI_DESC_GPAD_STYLE
 LANG_ENGLISH        "Switch between Xbox and PlayStation HUDs."
 

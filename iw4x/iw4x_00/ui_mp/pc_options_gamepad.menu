@@ -53,7 +53,8 @@
 	close "pc_options_gamepad_pick_buttons"; \
 	close "pc_options_gamepad_pick_sticks"; \
 	close "pc_options_gamepad_pick_prompts"; \
-	close "pc_options_gamepad_pick_curve";
+	close "pc_options_gamepad_pick_curve"; \
+	close "pc_options_gamepad_restore";
 
 #define ON_MENU_OPEN \
 	CLOSE_MENUS										\
@@ -121,7 +122,7 @@
 
 		PC_OPTIONS_SEPERATOR(12)
 
-		PC_OPTIONS_BUTTON_RIGHT_RAW(13, "restoreDefaultsAll", "@MENU_GPAD_DEFAULTS_ALL", GPAD_RESTORE_ALL, "@MPUI_DESC_GPAD_DEFAULTS_ALL", when(0), 1)
+		PC_OPTIONS_BUTTON_RIGHT_RAW(13, "restoreDefaultsAll", "@MENU_GPAD_DEFAULTS_ALL", open "pc_options_gamepad_restore";, "@MPUI_DESC_GPAD_DEFAULTS_ALL", when(0), 1)
 
 		PC_OPTIONS_BUTTON_BACK(ON_MENU_ESC)
 	}
