@@ -88,6 +88,11 @@
 		PC_OPTIONS_EDITFIELD_RAW(3, "@MENU_DEMOS_KEEP", "cl_demosKeep", 3, "@MPUI_DESC_DEMOS_KEEP", 1)
 		PC_OPTIONS_DVARYESNO(4, "@MENU_COLORBLIND_MODE", "r_colorBlindTeams", ;, when(0))
 
+		PC_OPTIONS_SEPERATOR_VIS(4, when(dvarString("ui_languageCurrent") != ""))
+
+		PC_OPTIONS_DVARENUMLIST_RAW(5, "@MENU_LANGUAGE", "ui_language", "ui_languageList", ;, "@NULL_EMPTY", when(0), when(dvarString("ui_languageCurrent") != ""))
+		PC_OPTIONS_BUTTON_RIGHT_RAW(6, "language_apply", "@MENU_LANGUAGE_APPLY", exec "language_apply";, "@MPUI_DESC_LANGUAGE_APPLY", when(0), when(dvarString("ui_languageCurrent") != "" && dvarString("ui_language") != dvarString("ui_languageCurrent")))
+
 		PC_OPTIONS_BUTTON_BACK(ON_MENU_ESC)
 	}
 }
