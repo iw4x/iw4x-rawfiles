@@ -539,6 +539,12 @@ LANG_ENGLISH        "JOIN SERVER"
 REFERENCE           MENU_LAGOMETER
 LANG_ENGLISH        "Show Lagometer"
 
+REFERENCE           MENU_LANGUAGE
+LANG_ENGLISH        "Language"
+
+REFERENCE           MENU_LANGUAGE_APPLY
+LANG_ENGLISH        "Apply language"
+
 REFERENCE           MENU_LOAD_MOD_CAPS
 LANG_ENGLISH        "LOAD MOD"
 
@@ -1153,6 +1159,9 @@ LANG_ENGLISH        "Degrees per second the view turns horizontally, aiming down
 
 REFERENCE           MPUI_DESC_GPAD_ADV_USE_HOLD
 LANG_ENGLISH        "^3Private match only: ^7How long use/reload is held before it uses."
+
+REFERENCE           MPUI_DESC_LANGUAGE_APPLY
+LANG_ENGLISH        "Restart the game in the picked language."
 
 REFERENCE           MPUI_DESC_LOCKON_ENABLED
 LANG_ENGLISH        "Turn lockon aim assist on/off. Lockon helps with keeping your crosshair on targets when moving. Servers can turn off aim assist with sv_allowAimAssist regardless of this setting."
