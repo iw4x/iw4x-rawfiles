@@ -13,7 +13,8 @@ function toBool (data)
 
 function getFfType (data)
 {
-    switch(data)
+    // The server sends dvar values as strings
+    switch(Number(data))
     {
         case 0:
             return "Disabled";
