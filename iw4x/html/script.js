@@ -13,7 +13,8 @@ function toBool (data)
 
 function getFfType (data)
 {
-    switch(data)
+    // The server sends dvar values as strings
+    switch(Number(data))
     {
         case 0:
             return "Disabled";
@@ -28,6 +29,24 @@ function getFfType (data)
     }
 }
 
+// Text only, never HTML (since player names are user controlled)
+function addCell(row, value)
+{
+    var cell = row.insertCell();
+    cell.textContent = value;
+    return cell;
+}
+
+function addLabeledCell(row, label, value)
+{
+    var cell = row.insertCell();
+    var bold = document.createElement("b");
+    bold.textContent = label + ":";
+    cell.appendChild(bold);
+    cell.appendChild(document.createTextNode(" " + value));
+    return cell;
+}
+
 function getServerInfo(status, countPlayers)
 {
     var mod = status.fs_game;
@@ -37,34 +56,41 @@ function getServerInfo(status, countPlayers)
         mod = "";
     }
 
-    var row = "<tr>";
-    row += "<td><b>Map:</b> " + status.mapname + "</td><td><b>Gametype:</b> " + status.g_gametype + "</td><td><b>Players:</b> " + countPlayers + "/" + status.sv_maxclients + "</td>";
-    row += "</tr><tr>"
-    row += "<td><b>Mod:</b> " + mod.replace(/^mods\//g, "") + "</td><td><b>Security Level:</b> " + status.sv_securityLevel + "</td><td><b>Password Protected:</b> " + toBool(status.isPrivate) + "</td>";
-    row += "</tr><tr>"
-    row += "<td><b>Hardcore Mode:</b> " + toBool(status.g_hardcore) + "</td><td><b>KillCam:</b> " + toBool(status.scr_game_allowkillcam) + "</td><td><b>Friendly Fire:</b> " + getFfType(status.scr_team_fftype) + "</td>";
-    row += "</tr>"
+    var table = document.getElementById("serverinfo");
+    var body = table.tBodies[0] || table.createTBody();
 
-    $("#serverinfo").append(row);
+    var row = body.insertRow();
+    addLabeledCell(row, "Map", status.mapname);
+    addLabeledCell(row, "Gametype", status.g_gametype);
+    addLabeledCell(row, "Players", countPlayers + "/" + status.sv_maxclients);
+
+    row = body.insertRow();
+    addLabeledCell(row, "Mod", mod.replace(/^mods\//g, ""));
+    addLabeledCell(row, "Security Level", status.sv_securityLevel);
+    addLabeledCell(row, "Password Protected", toBool(status.isPrivate));
+
+    row = body.insertRow();
+    addLabeledCell(row, "Hardcore Mode", toBool(status.g_hardcore));
+    addLabeledCell(row, "KillCam", toBool(status.scr_game_allowkillcam));
+    addLabeledCell(row, "Friendly Fire", getFfType(status.scr_team_fftype));
 }
 
 function buildPlayerList(players)
 {
+    var body = document.getElementById("players");
+
     for (var i = 0; i < players.length; ++i)
     {
-        var row = "<tr>";
-        row += "<td>" + players[i].name + "</td>";
-        row += "<td>" + players[i].test_client + "</td>";
-        row += "<td>" + players[i].score + "</td>";
-        row += "<td>" + players[i].ping + "</td>";
-        row += "</tr>";
-
-        $("#players").append(row);
+        var row = body.insertRow();
+        addCell(row, players[i].name);
+        addCell(row, players[i].test_client);
+        addCell(row, players[i].score);
+        addCell(row, players[i].ping);
     }
 
     if (players.length == 0)
     {
-        $("#playertable").fadeOut(1);
+        document.getElementById("playertable").style.display = "none";
     }
 }
 
@@ -75,31 +101,44 @@ function buildPage(data)
 
     // Set title
     document.title = hostname
-    $("#servername").text(document.title);
+    document.getElementById("servername").textContent = document.title;
 
     getServerInfo(data["status"], data["players"].length);
     buildPlayerList(data["players"]);
 
-    $('body').fadeIn(300);
+    // The stylesheet hides the body until the page is built
+    document.body.style.display = "block";
+    document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
 }
 
-$(document).ready(function()
+document.addEventListener("DOMContentLoaded", function()
 {
-	$("#connect").click(function()
-	{
-		location.replace("iw4x://" + window.address);
-	});
-	
-    $.getJSON(origin + "/info", function(data)
+    document.getElementById("connect").addEventListener("click", function()
     {
-        console.log(data);
-        setTimeout(buildPage.bind(undefined, data), 10);
-    }).fail(function()
-    {
-        alert("An error occured while updating the server information!");
+        location.replace("iw4x://" + window.address);
     });
 
-    $("#footer").click(function()
+    fetch(origin + "/info")
+        .then(function(response)
+        {
+            if (!response.ok)
+            {
+                throw new Error("HTTP " + response.status);
+            }
+
+            return response.json();
+        })
+        .then(function(data)
+        {
+            console.log(data);
+            setTimeout(buildPage.bind(undefined, data), 10);
+        })
+        .catch(function()
+        {
+            alert("An error occured while updating the server information!");
+        });
+
+    document.getElementById("footer").addEventListener("click", function()
     {
         location.replace("https://iw4x.io/");
     });
