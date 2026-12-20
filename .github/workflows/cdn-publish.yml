@@ -117,8 +117,15 @@ jobs:
             mkdir -p "objects/objects/${sha256:0:2}"
             cp "$p" "objects/objects/${sha256:0:2}/$sha256"
 
+            executable=false
+            if [ -x "$p" ]; then
+              executable=true
+            fi
+
             files="$(jq -c --arg path "$f" --argjson size "$size" --arg sha256 "$sha256" \
-              '. + [{path: $path, size: $size, sha256: $sha256}]' <<< "$files")"
+              --argjson executable "$executable" \
+              '. + [{path: $path, size: $size, sha256: $sha256}
+                    + (if $executable then {executable: true} else {} end)]' <<< "$files")"
           done < <(cd dist && find . \( -type f -o -type l \) -printf '%P\0' | LC_ALL=C sort -z)
 
           mkdir -p manifests/components/rawfiles/builds
