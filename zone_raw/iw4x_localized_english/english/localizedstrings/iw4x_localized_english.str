@@ -1472,6 +1472,9 @@ LANG_ENGLISH        "Village"
 REFERENCE           MPUI_VIP_CAPS
 LANG_ENGLISH        "VIP"
 
+REFERENCE           NULL_EMPTY
+LANG_ENGLISH        ""
+
 REFERENCE           OBJECTIVES_CONF
 LANG_ENGLISH        "Recover Dog Tags for the win."
 
