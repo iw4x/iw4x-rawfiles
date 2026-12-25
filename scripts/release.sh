@@ -26,8 +26,8 @@ $SUDO apt-get install zip curl -y
 ###############################################
 
 # Copy artifacts to zip-files dir
-cp -v iw4x.exe Unlinker.exe binkw32.dll mss32.dll companion64.dll $work_dir/temp/zip-files/
-cp -v -r $work_dir/{iw4x,miles,zone,linux,crash-reporter} $work_dir/temp/zip-files/
+cp -v Unlinker.exe $work_dir/temp/zip-files/
+cp -v -r $work_dir/{iw4x,zone} $work_dir/temp/zip-files/
 
 # Copy language fast files
 mkdir -p $work_dir/temp/zip-files/zone/patch
@@ -70,15 +70,7 @@ for iwd in "${iwd_files[@]}"; do
 done
 
 # Move executable files to launcher files
-mv -v $work_dir/temp/zip-files/{iw4x.exe,zonebuilder.exe,Unlinker.exe,binkw32.dll,mss32.dll,companion64.dll} $work_dir/temp/launcher-files/
-
-# Move crash reporter to its own launcher archive, so it is not downloaded
-# again whenever some other file in archive.zip changes
-pushd $work_dir/temp/zip-files/
-zip -r -X crash-reporter.zip crash-reporter
-mv -v $work_dir/temp/zip-files/crash-reporter.zip $work_dir/temp/launcher-files/crash-reporter.zip
-rm -r $work_dir/temp/zip-files/crash-reporter
-popd
+mv -v $work_dir/temp/zip-files/{zonebuilder.exe,Unlinker.exe} $work_dir/temp/launcher-files/
 
 # Create launcher zip in launcher-folder with all smaller rawfiles
 pushd $work_dir/temp/zip-files/
