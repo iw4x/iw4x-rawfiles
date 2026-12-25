@@ -4,9 +4,10 @@ on:
   workflow_call:
     inputs:
       artifact:
-        description: Name of the artifact with the fastfiles linked from zone_raw/.
-        required: true
+        description: Name of the artifact with the fastfiles linked from zone_raw/. Leave empty to publish a build without files.
+        required: false
         type: string
+        default: ""
       build:
         description: Name of the build on the CDN.
         required: true
@@ -49,6 +50,7 @@ jobs:
           persist-credentials: false
 
       - name: Download linked fastfiles
+        if: inputs.artifact != ''
         uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.artifact }}
@@ -76,6 +78,7 @@ jobs:
       - name: Stage the build
         id: stage
         env:
+          ARTIFACT: ${{ inputs.artifact }}
           VERSION: ${{ inputs.version }}
         run: |
           if [[ ! "$BUILD" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
@@ -88,45 +91,47 @@ jobs:
             exit 1
           fi
 
-          expected="$(find zone_raw -mindepth 1 -maxdepth 1 -type d | wc -l)"
-          linked="$(find zone_out -name '*.ff' | wc -l)"
-
-          if [ "$linked" -ne "$expected" ]; then
-            echo "::error::$linked fastfiles linked for $expected languages"
-            exit 1
-          fi
-
           version="${VERSION:-$(git describe --tags --always)}"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-          scripts/cdn.sh dist
-
           files='[]'
 
-          while IFS= read -r -d '' f; do
-            p="dist/$f"
+          if [ -n "$ARTIFACT" ]; then
+            expected="$(find zone_raw -mindepth 1 -maxdepth 1 -type d | wc -l)"
+            linked="$(find zone_out -name '*.ff' | wc -l)"
 
-            if [ -L "$p" ]; then
-              echo "::error::$f is a symbolic link"
+            if [ "$linked" -ne "$expected" ]; then
+              echo "::error::$linked fastfiles linked for $expected languages"
               exit 1
             fi
 
-            sha256="$(sha256sum "$p" | cut -d ' ' -f 1)"
-            size="$(stat -c %s "$p")"
+            scripts/cdn.sh dist
 
-            mkdir -p "objects/objects/${sha256:0:2}"
-            cp "$p" "objects/objects/${sha256:0:2}/$sha256"
+            while IFS= read -r -d '' f; do
+              p="dist/$f"
 
-            executable=false
-            if [ -x "$p" ]; then
-              executable=true
-            fi
+              if [ -L "$p" ]; then
+                echo "::error::$f is a symbolic link"
+                exit 1
+              fi
 
-            files="$(jq -c --arg path "$f" --argjson size "$size" --arg sha256 "$sha256" \
-              --argjson executable "$executable" \
-              '. + [{path: $path, size: $size, sha256: $sha256}
-                    + (if $executable then {executable: true} else {} end)]' <<< "$files")"
-          done < <(cd dist && find . \( -type f -o -type l \) -printf '%P\0' | LC_ALL=C sort -z)
+              sha256="$(sha256sum "$p" | cut -d ' ' -f 1)"
+              size="$(stat -c %s "$p")"
+
+              mkdir -p "objects/objects/${sha256:0:2}"
+              cp "$p" "objects/objects/${sha256:0:2}/$sha256"
+
+              executable=false
+              if [ -x "$p" ]; then
+                executable=true
+              fi
+
+              files="$(jq -c --arg path "$f" --argjson size "$size" --arg sha256 "$sha256" \
+                --argjson executable "$executable" \
+                '. + [{path: $path, size: $size, sha256: $sha256}
+                      + (if $executable then {executable: true} else {} end)]' <<< "$files")"
+            done < <(cd dist && find . \( -type f -o -type l \) -printf '%P\0' | LC_ALL=C sort -z)
+          fi
 
           mkdir -p manifests/components/rawfiles/builds
           m="manifests/components/rawfiles/builds/$BUILD.json"
@@ -146,6 +151,7 @@ jobs:
           jq -c '{version, commit, files: (.files | length)}' "$m"
 
       - name: Upload objects
+        if: inputs.artifact != ''
         run: |
           rsync --recursive --times --omit-dir-times --chmod=D755,F644 \
             --ignore-existing --itemize-changes \
