@@ -22,8 +22,7 @@ zone="$out/zone/iw4x/x86"
 
 mkdir -p "$main" "$zone/patch"
 
-cp -v "$src"/{iw4x.exe,Unlinker.exe,binkw32.dll,mss32.dll,companion64.dll} "$out/"
-cp -v -r "$src"/{miles,linux,crash-reporter} "$out/"
+cp -v "$src"/Unlinker.exe "$out/"
 cp -v -r "$src"/zone/. "$zone/"
 
 if compgen -G "$src/zone_out/*/*.ff" > /dev/null; then
@@ -56,7 +55,3 @@ for d in "$src"/iw4x/iw4x_[0-9]*/; do
 
   mv "$tmp/$n.zip" "$main/$n.iwd"
 done
-
-curl -fsSL -o "$tmp/zonebuilder.zip" \
-  https://github.com/iw4x-archive/zonebuilder-wrapper/releases/latest/download/zonebuilder-i686-pc-windows-msvc.zip
-unzip -q "$tmp/zonebuilder.zip" -d "$out"

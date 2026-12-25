@@ -137,8 +137,7 @@ jobs:
             --arg created "$(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)" \
             --argjson files "$files" \
             '{format: 1, component: "rawfiles", version: $version, commit: $commit,
-              created: $created, files: $files,
-              moves: [{from: "iw4x (x86).exe", to: "iw4x.exe"}], removes: []}' > "$m"
+              created: $created, files: $files, moves: [], removes: []}' > "$m"
 
           if [ -n "$CHANNEL" ]; then
             cp "$m" "manifests/components/rawfiles/$CHANNEL.json"
